@@ -2,6 +2,7 @@
 
 # import apis into api package
 from torbox.api.assistant_api import AssistantApi
+from torbox.api.downloads_api import DownloadsApi
 from torbox.api.general_api import GeneralApi
 from torbox.api.integrations_api import IntegrationsApi
 from torbox.api.notifications_api import NotificationsApi

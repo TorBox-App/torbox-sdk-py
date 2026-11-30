@@ -362,7 +362,7 @@ class QueuedApi:
     ) -> GetQueuedDownloadsResponse:
         """Get Queued Downloads
 
-        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  Without an `id`, the `data` key is a list of queued downloads. With an `id`, it is that one queued download as an object, not a list of one.  A field that has no value is `null`: `torrent_file` when the download was queued from a link, `magnet` when a usenet download was queued from a file, and the overrides when none were given.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the queued download requested, will return an object rather than list. Optional.
         :type id: int
@@ -452,7 +452,7 @@ class QueuedApi:
     ) -> ApiResponse[GetQueuedDownloadsResponse]:
         """Get Queued Downloads
 
-        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  Without an `id`, the `data` key is a list of queued downloads. With an `id`, it is that one queued download as an object, not a list of one.  A field that has no value is `null`: `torrent_file` when the download was queued from a link, `magnet` when a usenet download was queued from a file, and the overrides when none were given.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the queued download requested, will return an object rather than list. Optional.
         :type id: int
@@ -542,7 +542,7 @@ class QueuedApi:
     ) -> RESTResponseType:
         """Get Queued Downloads
 
-        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Retrieves all of a user's queued downloads by type. If you want to get all 3 types, \"torrent\", \"usenet\" and \"webdl\" then you will need to run this request 3 times, each with the different type.  Without an `id`, the `data` key is a list of queued downloads. With an `id`, it is that one queued download as an object, not a list of one.  A field that has no value is `null`: `torrent_file` when the download was queued from a link, `magnet` when a usenet download was queued from a file, and the overrides when none were given.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the queued download requested, will return an object rather than list. Optional.
         :type id: int

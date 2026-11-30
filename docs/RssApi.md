@@ -424,6 +424,10 @@ Get User RSS Feeds
 
 Gets all of a user's RSS feeds located on their account. Can only be accessed on a Pro (plan: 2) account. Also allows you to get a specific by passing an "id" in the parameters.
 
+Without an `id`, the `data` key is a list of RSS feeds. With the `id` of one of your feeds, it is that one feed as an object, not a list of one. An `id` that is not one of your feeds answers with an empty list.
+
+A field that has no value is `null`: `do_regex`, `dont_regex` and `dont_older_than` when the feed does not filter by them, and `status_message` when there is nothing to say.
+
 ##### Type Key
 
 The "type" key in the response is used for showing what type of downloads are spawned from this RSS feed. This affects how the item is downloaded, as well as what is scraped, so make sure it is correct.

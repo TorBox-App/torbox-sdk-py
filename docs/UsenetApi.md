@@ -839,13 +839,39 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_usenet_list**
-> GetUsenetListResponse get_usenet_list(id=id, bypass_cache=bypass_cache, offset=offset, limit=limit, files=files, active=active)
+> GetUsenetListResponse get_usenet_list(id=id, bypass_cache=bypass_cache, offset=offset, limit=limit, files=files, active=active, cached=cached, airlocked=airlocked, has_tags=has_tags, tag=tag, tag_match=tag_match, download_state=download_state, progress=progress, download_speed=download_speed, eta=eta, size=size)
 
 Get Usenet List
 
 ### Overview
 
 Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.
+
+Without an `id`, the `data` key is a list of usenet downloads. With an `id`, it is that one usenet download as an object, not a list of one.
+
+A field that has no value is `null`. The by id example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.
+
+### Filtering
+
+Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.
+
+- Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.
+
+- `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.
+
+- `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.
+
+- The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.
+
+- Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.
+
+- Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.
+
+- `id` ignores every filter.
+
+- Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.
+
+- A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{"detail": [...]}`), not the usual response.
 
 ### Authorization
 
@@ -882,16 +908,26 @@ configuration = torbox.Configuration(
 with torbox.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = torbox.UsenetApi(api_client)
-    id = 56 # int | Determines the usenet download requested, will return an object rather than list. Optional. (optional)
+    id = 56 # int | Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
     bypass_cache = False # bool | Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional) (default to False)
-    offset = 0 # int | Determines the offset of items to get from the database. Default is 0. Optional. (optional) (default to 0)
-    limit = 1000 # int | Determines the number of items to recieve per request. Default is 1000. Optional. (optional) (default to 1000)
+    offset = 0 # int | Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional. (optional) (default to 0)
+    limit = 1000 # int | Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional) (default to 1000)
     files = True # bool | Exclude files from response. Optional (optional) (default to True)
-    active = True # bool | Shows only active downloads. Optional (optional)
+    active = True # bool | Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+    cached = True # bool | Shows only cached (true) or only uncached (false) usenet downloads. Optional. (optional)
+    airlocked = True # bool | Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional. (optional)
+    has_tags = True # bool | Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional. (optional)
+    tag = ['tag_example'] # List[str] | Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+    tag_match = 'any' # str | How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional. (optional) (default to 'any')
+    download_state = ['download_state_example'] # List[str] | Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+    progress = ['progress_example'] # List[str] | Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional. (optional)
+    download_speed = ['download_speed_example'] # List[str] | Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+    eta = ['eta_example'] # List[str] | Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional. (optional)
+    size = ['size_example'] # List[str] | Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional. (optional)
 
     try:
         # Get Usenet List
-        api_response = api_instance.get_usenet_list(id=id, bypass_cache=bypass_cache, offset=offset, limit=limit, files=files, active=active)
+        api_response = api_instance.get_usenet_list(id=id, bypass_cache=bypass_cache, offset=offset, limit=limit, files=files, active=active, cached=cached, airlocked=airlocked, has_tags=has_tags, tag=tag, tag_match=tag_match, download_state=download_state, progress=progress, download_speed=download_speed, eta=eta, size=size)
         print("The response of UsenetApi->get_usenet_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -905,12 +941,22 @@ with torbox.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| Determines the usenet download requested, will return an object rather than list. Optional. | [optional] 
+ **id** | **int**| Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional. | [optional] 
  **bypass_cache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. | [optional] [default to False]
- **offset** | **int**| Determines the offset of items to get from the database. Default is 0. Optional. | [optional] [default to 0]
- **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Optional. | [optional] [default to 1000]
+ **offset** | **int**| Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional. | [optional] [default to 0]
+ **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. | [optional] [default to 1000]
  **files** | **bool**| Exclude files from response. Optional | [optional] [default to True]
- **active** | **bool**| Shows only active downloads. Optional | [optional] 
+ **active** | **bool**| Shows only active (true) or only inactive (false) downloads. Optional. | [optional] 
+ **cached** | **bool**| Shows only cached (true) or only uncached (false) usenet downloads. Optional. | [optional] 
+ **airlocked** | **bool**| Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional. | [optional] 
+ **has_tags** | **bool**| Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional. | [optional] 
+ **tag** | [**List[str]**](str.md)| Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional. | [optional] 
+ **tag_match** | **str**| How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. | [optional] [default to &#39;any&#39;]
+ **download_state** | [**List[str]**](str.md)| Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. | [optional] 
+ **progress** | [**List[str]**](str.md)| Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. | [optional] 
+ **download_speed** | [**List[str]**](str.md)| Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] 
+ **eta** | [**List[str]**](str.md)| Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. | [optional] 
+ **size** | [**List[str]**](str.md)| Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] 
 
 ### Return type
 

@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr
+from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr, field_validator
 from typing import List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from torbox.models.async_create_usenet_download_response import AsyncCreateUsenetDownloadResponse
@@ -2648,12 +2648,22 @@ class UsenetApi:
     @validate_call
     def get_usenet_list(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. Default is 0. Optional.")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Optional.")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
         files: Annotated[Optional[StrictBool], Field(description="Exclude files from response. Optional")] = None,
-        active: Annotated[Optional[StrictBool], Field(description="Shows only active downloads. Optional")] = None,
+        active: Annotated[Optional[StrictBool], Field(description="Shows only active (true) or only inactive (false) downloads. Optional.")] = None,
+        cached: Annotated[Optional[StrictBool], Field(description="Shows only cached (true) or only uncached (false) usenet downloads. Optional.")] = None,
+        airlocked: Annotated[Optional[StrictBool], Field(description="Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.")] = None,
+        has_tags: Annotated[Optional[StrictBool], Field(description="Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.")] = None,
+        tag: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.")] = None,
+        tag_match: Annotated[Optional[StrictStr], Field(description="How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.")] = None,
+        download_state: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.")] = None,
+        progress: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.")] = None,
+        download_speed: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
+        eta: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.")] = None,
+        size: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2669,20 +2679,40 @@ class UsenetApi:
     ) -> GetUsenetListResponse:
         """Get Usenet List
 
-        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  Without an `id`, the `data` key is a list of usenet downloads. With an `id`, it is that one usenet download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the usenet download requested, will return an object rather than list. Optional.
+        :param id: Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool
-        :param offset: Determines the offset of items to get from the database. Default is 0. Optional.
+        :param offset: Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.
         :type offset: int
-        :param limit: Determines the number of items to recieve per request. Default is 1000. Optional.
+        :param limit: Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.
         :type limit: int
         :param files: Exclude files from response. Optional
         :type files: bool
-        :param active: Shows only active downloads. Optional
+        :param active: Shows only active (true) or only inactive (false) downloads. Optional.
         :type active: bool
+        :param cached: Shows only cached (true) or only uncached (false) usenet downloads. Optional.
+        :type cached: bool
+        :param airlocked: Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.
+        :type airlocked: bool
+        :param has_tags: Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.
+        :type has_tags: bool
+        :param tag: Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.
+        :type tag: List[str]
+        :param tag_match: How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.
+        :type tag_match: str
+        :param download_state: Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.
+        :type download_state: List[str]
+        :param progress: Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.
+        :type progress: List[str]
+        :param download_speed: Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type download_speed: List[str]
+        :param eta: Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.
+        :type eta: List[str]
+        :param size: Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type size: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2712,6 +2742,16 @@ class UsenetApi:
             limit=limit,
             files=files,
             active=active,
+            cached=cached,
+            airlocked=airlocked,
+            has_tags=has_tags,
+            tag=tag,
+            tag_match=tag_match,
+            download_state=download_state,
+            progress=progress,
+            download_speed=download_speed,
+            eta=eta,
+            size=size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2742,12 +2782,22 @@ class UsenetApi:
     @validate_call
     def get_usenet_list_with_http_info(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. Default is 0. Optional.")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Optional.")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
         files: Annotated[Optional[StrictBool], Field(description="Exclude files from response. Optional")] = None,
-        active: Annotated[Optional[StrictBool], Field(description="Shows only active downloads. Optional")] = None,
+        active: Annotated[Optional[StrictBool], Field(description="Shows only active (true) or only inactive (false) downloads. Optional.")] = None,
+        cached: Annotated[Optional[StrictBool], Field(description="Shows only cached (true) or only uncached (false) usenet downloads. Optional.")] = None,
+        airlocked: Annotated[Optional[StrictBool], Field(description="Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.")] = None,
+        has_tags: Annotated[Optional[StrictBool], Field(description="Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.")] = None,
+        tag: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.")] = None,
+        tag_match: Annotated[Optional[StrictStr], Field(description="How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.")] = None,
+        download_state: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.")] = None,
+        progress: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.")] = None,
+        download_speed: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
+        eta: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.")] = None,
+        size: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2763,20 +2813,40 @@ class UsenetApi:
     ) -> ApiResponse[GetUsenetListResponse]:
         """Get Usenet List
 
-        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  Without an `id`, the `data` key is a list of usenet downloads. With an `id`, it is that one usenet download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the usenet download requested, will return an object rather than list. Optional.
+        :param id: Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool
-        :param offset: Determines the offset of items to get from the database. Default is 0. Optional.
+        :param offset: Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.
         :type offset: int
-        :param limit: Determines the number of items to recieve per request. Default is 1000. Optional.
+        :param limit: Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.
         :type limit: int
         :param files: Exclude files from response. Optional
         :type files: bool
-        :param active: Shows only active downloads. Optional
+        :param active: Shows only active (true) or only inactive (false) downloads. Optional.
         :type active: bool
+        :param cached: Shows only cached (true) or only uncached (false) usenet downloads. Optional.
+        :type cached: bool
+        :param airlocked: Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.
+        :type airlocked: bool
+        :param has_tags: Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.
+        :type has_tags: bool
+        :param tag: Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.
+        :type tag: List[str]
+        :param tag_match: How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.
+        :type tag_match: str
+        :param download_state: Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.
+        :type download_state: List[str]
+        :param progress: Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.
+        :type progress: List[str]
+        :param download_speed: Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type download_speed: List[str]
+        :param eta: Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.
+        :type eta: List[str]
+        :param size: Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type size: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2806,6 +2876,16 @@ class UsenetApi:
             limit=limit,
             files=files,
             active=active,
+            cached=cached,
+            airlocked=airlocked,
+            has_tags=has_tags,
+            tag=tag,
+            tag_match=tag_match,
+            download_state=download_state,
+            progress=progress,
+            download_speed=download_speed,
+            eta=eta,
+            size=size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2836,12 +2916,22 @@ class UsenetApi:
     @validate_call
     def get_usenet_list_without_preload_content(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
-        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. Default is 0. Optional.")] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Optional.")] = None,
+        offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
         files: Annotated[Optional[StrictBool], Field(description="Exclude files from response. Optional")] = None,
-        active: Annotated[Optional[StrictBool], Field(description="Shows only active downloads. Optional")] = None,
+        active: Annotated[Optional[StrictBool], Field(description="Shows only active (true) or only inactive (false) downloads. Optional.")] = None,
+        cached: Annotated[Optional[StrictBool], Field(description="Shows only cached (true) or only uncached (false) usenet downloads. Optional.")] = None,
+        airlocked: Annotated[Optional[StrictBool], Field(description="Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.")] = None,
+        has_tags: Annotated[Optional[StrictBool], Field(description="Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.")] = None,
+        tag: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.")] = None,
+        tag_match: Annotated[Optional[StrictStr], Field(description="How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.")] = None,
+        download_state: Annotated[Optional[List[StrictStr]], Field(description="Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.")] = None,
+        progress: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.")] = None,
+        download_speed: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
+        eta: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.")] = None,
+        size: Annotated[Optional[List[Annotated[str, Field(strict=True)]]], Field(description="Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2857,20 +2947,40 @@ class UsenetApi:
     ) -> RESTResponseType:
         """Get Usenet List
 
-        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  Without an `id`, the `data` key is a list of usenet downloads. With an `id`, it is that one usenet download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the usenet download requested, will return an object rather than list. Optional.
+        :param id: Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool
-        :param offset: Determines the offset of items to get from the database. Default is 0. Optional.
+        :param offset: Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.
         :type offset: int
-        :param limit: Determines the number of items to recieve per request. Default is 1000. Optional.
+        :param limit: Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.
         :type limit: int
         :param files: Exclude files from response. Optional
         :type files: bool
-        :param active: Shows only active downloads. Optional
+        :param active: Shows only active (true) or only inactive (false) downloads. Optional.
         :type active: bool
+        :param cached: Shows only cached (true) or only uncached (false) usenet downloads. Optional.
+        :type cached: bool
+        :param airlocked: Shows only airlocked (true) or only not airlocked (false) usenet downloads. Optional.
+        :type airlocked: bool
+        :param has_tags: Shows only usenet downloads with at least one tag (true), or with no tags (false). Optional.
+        :type has_tags: bool
+        :param tag: Shows only usenet downloads with these tags, ignoring case. Repeat it for several tags. Optional.
+        :type tag: List[str]
+        :param tag_match: How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.
+        :type tag_match: str
+        :param download_state: Shows only usenet downloads in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.
+        :type download_state: List[str]
+        :param progress: Shows only usenet downloads whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.
+        :type progress: List[str]
+        :param download_speed: Shows only usenet downloads whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type download_speed: List[str]
+        :param eta: Shows only usenet downloads whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.
+        :type eta: List[str]
+        :param size: Shows only usenet downloads whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+        :type size: List[str]
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2900,6 +3010,16 @@ class UsenetApi:
             limit=limit,
             files=files,
             active=active,
+            cached=cached,
+            airlocked=airlocked,
+            has_tags=has_tags,
+            tag=tag,
+            tag_match=tag_match,
+            download_state=download_state,
+            progress=progress,
+            download_speed=download_speed,
+            eta=eta,
+            size=size,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2931,6 +3051,16 @@ class UsenetApi:
         limit,
         files,
         active,
+        cached,
+        airlocked,
+        has_tags,
+        tag,
+        tag_match,
+        download_state,
+        progress,
+        download_speed,
+        eta,
+        size,
         _request_auth,
         _content_type,
         _headers,
@@ -2940,6 +3070,12 @@ class UsenetApi:
         _host = None
 
         _collection_formats: Dict[str, str] = {
+            'tag': 'multi',
+            'download_state': 'multi',
+            'progress': 'multi',
+            'download_speed': 'multi',
+            'eta': 'multi',
+            'size': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -2976,6 +3112,46 @@ class UsenetApi:
         if active is not None:
             
             _query_params.append(('active', active))
+            
+        if cached is not None:
+            
+            _query_params.append(('cached', cached))
+            
+        if airlocked is not None:
+            
+            _query_params.append(('airlocked', airlocked))
+            
+        if has_tags is not None:
+            
+            _query_params.append(('has_tags', has_tags))
+            
+        if tag is not None:
+            
+            _query_params.append(('tag', tag))
+            
+        if tag_match is not None:
+            
+            _query_params.append(('tag_match', tag_match))
+            
+        if download_state is not None:
+            
+            _query_params.append(('download_state', download_state))
+            
+        if progress is not None:
+            
+            _query_params.append(('progress', progress))
+            
+        if download_speed is not None:
+            
+            _query_params.append(('download_speed', download_speed))
+            
+        if eta is not None:
+            
+            _query_params.append(('eta', eta))
+            
+        if size is not None:
+            
+            _query_params.append(('size', size))
             
         # process the header parameters
         # process the form parameters

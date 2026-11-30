@@ -20,7 +20,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from torbox.models.get_usenet_list_response_data_inner import GetUsenetListResponseDataInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +31,7 @@ class GetUsenetListResponse(BaseModel):
     success: StrictBool
     error: Optional[StrictStr] = None
     detail: StrictStr
-    data: Optional[List[GetUsenetListResponseDataInner]] = None
+    data: Optional[Any] = None
     __properties: ClassVar[List[str]] = ["success", "error", "detail", "data"]
 
     model_config = ConfigDict(
@@ -74,12 +73,11 @@ class GetUsenetListResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in data (list)
-        _items = []
-        if self.data:
-            for _item_data in self.data:
-                _items.append(_item_data.to_dict() if _item_data is not None else None)
-            _dict['data'] = _items
+        # set to None if data (nullable) is None
+        # and model_fields_set contains the field
+        if self.data is None and "data" in self.model_fields_set:
+            _dict['data'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +93,7 @@ class GetUsenetListResponse(BaseModel):
             "success": obj.get("success"),
             "error": obj.get("error"),
             "detail": obj.get("detail"),
-            "data": [GetUsenetListResponseDataInner.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None
+            "data": obj.get("data")
         })
         return _obj
 

@@ -29,7 +29,7 @@ class GetUsenetListResponseDataInner(BaseModel):
     """
     GetUsenetListResponseDataInner
     """ # noqa: E501
-    id: Optional[StrictInt] = None
+    id: StrictInt
     created_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
     auth_id: Optional[StrictStr] = None

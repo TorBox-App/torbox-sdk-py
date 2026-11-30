@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional] 
+**id** | **int** |  | 
 **created_at** | **str** |  | [optional] 
 **magnet** | **str** |  | [optional] 
 **torrent_file** | **str** |  | [optional] 

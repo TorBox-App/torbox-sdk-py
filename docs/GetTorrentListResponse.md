@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **success** | **bool** |  | 
 **error** | **str** |  | [optional] 
 **detail** | **str** |  | 
-**data** | [**List[GetTorrentListResponseDataInner]**](GetTorrentListResponseDataInner.md) |  | [optional] 
+**data** | **object** |  | [optional] 
 
 ## Example
 

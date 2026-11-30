@@ -29,7 +29,7 @@ class GetWebDownloadListResponseDataInner(BaseModel):
     """
     GetWebDownloadListResponseDataInner
     """ # noqa: E501
-    id: Optional[StrictInt] = None
+    id: StrictInt
     created_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
     auth_id: Optional[StrictStr] = None
@@ -41,7 +41,7 @@ class GetWebDownloadListResponseDataInner(BaseModel):
     eta: Optional[Union[StrictFloat, StrictInt]] = None
     progress: Optional[Union[StrictFloat, StrictInt]] = None
     size: Optional[StrictInt] = None
-    download_id: Optional[StrictStr] = None
+    download_id: Optional[StrictInt] = None
     files: Optional[List[GetTorrentListResponseDataInnerFilesInner]] = None
     active: Optional[StrictBool] = None
     cached: Optional[StrictBool] = None

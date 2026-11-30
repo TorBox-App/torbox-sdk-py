@@ -29,7 +29,7 @@ class GetTorrentListResponseDataInner(BaseModel):
     """
     GetTorrentListResponseDataInner
     """ # noqa: E501
-    id: Optional[StrictInt] = None
+    id: StrictInt
     auth_id: Optional[StrictStr] = None
     server: Optional[Union[StrictFloat, StrictInt]] = None
     hash: Optional[StrictStr] = None

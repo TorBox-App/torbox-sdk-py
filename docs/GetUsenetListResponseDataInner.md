@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional] 
+**id** | **int** |  | 
 **created_at** | **str** |  | [optional] 
 **updated_at** | **str** |  | [optional] 
 **auth_id** | **str** |  | [optional] 

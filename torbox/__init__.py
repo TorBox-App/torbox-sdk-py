@@ -15,11 +15,12 @@
 """  # noqa: E501
 
 
-__version__ = "9.3.2026112508"
+__version__ = "9.3.2026113002"
 
 # Define package exports
 __all__ = [
     "AssistantApi",
+    "DownloadsApi",
     "GeneralApi",
     "IntegrationsApi",
     "NotificationsApi",
@@ -114,6 +115,8 @@ __all__ = [
     "GetChangelogsJsonResponse",
     "GetChangelogsJsonResponseDataInner",
     "GetConfirmationCodeResponse",
+    "GetDownloadListResponse",
+    "GetDownloadListResponseDataInner",
     "GetHosterListResponse",
     "GetHosterListResponseDataInner",
     "GetNewsServerAccountResponse",
@@ -217,6 +220,8 @@ __all__ = [
     "RequestWebDownloadLinksGetResponse",
     "RequestWebDownloadLinksPostResponse",
     "ResetNewsServerAccountPasswordResponse",
+    "SearchDownloadsResponse",
+    "SearchDownloadsResponseDataInner",
     "SendTestNotificationResponse",
     "StartDeviceCodeAuthorizationProcessResponse",
     "StartDeviceCodeAuthorizationProcessResponseData",
@@ -233,6 +238,7 @@ __all__ = [
 
 # import apis into sdk package
 from torbox.api.assistant_api import AssistantApi as AssistantApi
+from torbox.api.downloads_api import DownloadsApi as DownloadsApi
 from torbox.api.general_api import GeneralApi as GeneralApi
 from torbox.api.integrations_api import IntegrationsApi as IntegrationsApi
 from torbox.api.notifications_api import NotificationsApi as NotificationsApi
@@ -331,6 +337,8 @@ from torbox.models.get_assistant_usage_response_data import GetAssistantUsageRes
 from torbox.models.get_changelogs_json_response import GetChangelogsJsonResponse as GetChangelogsJsonResponse
 from torbox.models.get_changelogs_json_response_data_inner import GetChangelogsJsonResponseDataInner as GetChangelogsJsonResponseDataInner
 from torbox.models.get_confirmation_code_response import GetConfirmationCodeResponse as GetConfirmationCodeResponse
+from torbox.models.get_download_list_response import GetDownloadListResponse as GetDownloadListResponse
+from torbox.models.get_download_list_response_data_inner import GetDownloadListResponseDataInner as GetDownloadListResponseDataInner
 from torbox.models.get_hoster_list_response import GetHosterListResponse as GetHosterListResponse
 from torbox.models.get_hoster_list_response_data_inner import GetHosterListResponseDataInner as GetHosterListResponseDataInner
 from torbox.models.get_news_server_account_response import GetNewsServerAccountResponse as GetNewsServerAccountResponse
@@ -434,6 +442,8 @@ from torbox.models.request_web_download_link_response import RequestWebDownloadL
 from torbox.models.request_web_download_links_get_response import RequestWebDownloadLinksGetResponse as RequestWebDownloadLinksGetResponse
 from torbox.models.request_web_download_links_post_response import RequestWebDownloadLinksPostResponse as RequestWebDownloadLinksPostResponse
 from torbox.models.reset_news_server_account_password_response import ResetNewsServerAccountPasswordResponse as ResetNewsServerAccountPasswordResponse
+from torbox.models.search_downloads_response import SearchDownloadsResponse as SearchDownloadsResponse
+from torbox.models.search_downloads_response_data_inner import SearchDownloadsResponseDataInner as SearchDownloadsResponseDataInner
 from torbox.models.send_test_notification_response import SendTestNotificationResponse as SendTestNotificationResponse
 from torbox.models.start_device_code_authorization_process_response import StartDeviceCodeAuthorizationProcessResponse as StartDeviceCodeAuthorizationProcessResponse
 from torbox.models.start_device_code_authorization_process_response_data import StartDeviceCodeAuthorizationProcessResponseData as StartDeviceCodeAuthorizationProcessResponseData

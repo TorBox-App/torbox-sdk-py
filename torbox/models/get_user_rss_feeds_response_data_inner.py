@@ -28,7 +28,7 @@ class GetUserRssFeedsResponseDataInner(BaseModel):
     """
     GetUserRssFeedsResponseDataInner
     """ # noqa: E501
-    id: Optional[StrictInt] = None
+    id: StrictInt
     created_at: Optional[StrictStr] = None
     last_checked: Optional[StrictStr] = None
     auth_id: Optional[StrictStr] = None

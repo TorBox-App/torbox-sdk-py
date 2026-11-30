@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **success** | **bool** |  | 
 **error** | **str** |  | [optional] 
 **detail** | **str** |  | 
-**data** | [**List[GetUserRssFeedsResponseDataInner]**](GetUserRssFeedsResponseDataInner.md) |  | [optional] 
+**data** | **object** |  | [optional] 
 
 ## Example
 

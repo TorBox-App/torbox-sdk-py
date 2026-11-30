@@ -28,7 +28,7 @@ class GetQueuedDownloadsResponseDataInner(BaseModel):
     """
     GetQueuedDownloadsResponseDataInner
     """ # noqa: E501
-    id: Optional[StrictInt] = None
+    id: StrictInt
     created_at: Optional[StrictStr] = None
     magnet: Optional[StrictStr] = None
     torrent_file: Optional[StrictStr] = None
