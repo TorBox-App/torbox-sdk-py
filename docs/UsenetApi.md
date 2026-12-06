@@ -623,6 +623,7 @@ No authorization required
 **200** | Successful Response |  -  |
 **404** | Not Found |  -  |
 **429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -871,7 +872,7 @@ Every filter is optional. With none set, the list works as before. Several filte
 
 - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.
 
-- A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{"detail": [...]}`), not the usual response.
+- A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.
 
 ### Authorization
 

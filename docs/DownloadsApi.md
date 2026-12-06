@@ -39,7 +39,7 @@ Every filter is optional. Several filters combine with AND: an item is returned 
 
 - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) are not available here and are ignored. Use Get Torrent List for them.
 
-- A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field), `type=webdownload` or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{"detail": [...]}`), not the usual response.
+- A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field), `type=webdownload` or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.
 
 ### Authorization
 
@@ -181,7 +181,7 @@ Searches the user's torrents, usenet downloads and web downloads by name and by 
 
 - Hashes, links, paths and tags are not searched. Use `tag` to narrow by tag.
 
-- `query` must have 1 to 200 characters after trimming spaces, and at most 10 different words. Otherwise, or when `query` is missing, the response is a 422 in FastAPI's validation error format (`{"detail": [...]}`), not the usual response.
+- `query` must have 1 to 200 characters after trimming spaces, and at most 10 different words. Otherwise, or when `query` is missing, the response is a 422 `VALIDATION_ERROR`, with each problem in `data`.
 
 ### Filtering and paging
 
@@ -193,7 +193,7 @@ Searches the user's torrents, usenet downloads and web downloads by name and by 
 
 - Filters combine with the query by AND. `offset` and `limit` then page through the matches, and a response holds at most `limit` items.
 
-- A value of the wrong type, such as `type=webdownload` or `cached=maybe`, returns a 422 response in FastAPI's validation error format.
+- A value of the wrong type, such as `type=webdownload` or `cached=maybe`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.
 
 ### Authorization
 

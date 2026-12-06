@@ -158,7 +158,6 @@ from torbox.models.get_web_download_cached_availability_batch_response import Ge
 from torbox.models.get_web_download_cached_availability_response import GetWebDownloadCachedAvailabilityResponse
 from torbox.models.get_web_download_list_response import GetWebDownloadListResponse
 from torbox.models.get_web_download_list_response_data_inner import GetWebDownloadListResponseDataInner
-from torbox.models.http_validation_error import HTTPValidationError
 from torbox.models.link_discord_roles_response import LinkDiscordRolesResponse
 from torbox.models.linked_roles_data import LinkedRolesData
 from torbox.models.list_assistant_conversations_response import ListAssistantConversationsResponse
@@ -205,5 +204,4 @@ from torbox.models.upload_to_google_drive_response import UploadToGoogleDriveRes
 from torbox.models.upload_to_google_drive_response_data import UploadToGoogleDriveResponseData
 from torbox.models.upload_to_onedrive_response import UploadToOnedriveResponse
 from torbox.models.upload_to_pixeldrain_response import UploadToPixeldrainResponse
-from torbox.models.validation_error import ValidationError
 
