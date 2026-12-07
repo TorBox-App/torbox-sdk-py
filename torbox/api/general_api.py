@@ -357,7 +357,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetChangelogsJsonResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -433,7 +433,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetChangelogsJsonResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -509,7 +509,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetChangelogsJsonResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -651,7 +651,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -727,7 +727,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -803,7 +803,7 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -950,9 +950,8 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetSpeedtestFilesResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
-            '500': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1029,9 +1028,8 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetSpeedtestFilesResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
-            '500': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1108,9 +1106,8 @@ class GeneralApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetSpeedtestFilesResponse",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
-            '500': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1501,7 +1498,6 @@ class GeneralApi:
             '200': "GetUpStatusResponse",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '502': "str",
         }
         response_data = self.api_client.call_api(
@@ -1568,7 +1564,6 @@ class GeneralApi:
             '200': "GetUpStatusResponse",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '502': "str",
         }
         response_data = self.api_client.call_api(
@@ -1635,7 +1630,6 @@ class GeneralApi:
             '200': "GetUpStatusResponse",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '502': "str",
         }
         response_data = self.api_client.call_api(

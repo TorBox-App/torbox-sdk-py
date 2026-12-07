@@ -31,7 +31,7 @@ class ApiError(BaseModel):
     success: StrictBool = Field(description="False when the request failed. A list with nothing to return answers `ITEM_NOT_FOUND` with `success` true: the request worked, there is no data.")
     error: StrictStr = Field(description="The error code, such as `BAD_TOKEN`. Listed in the introduction.")
     detail: StrictStr = Field(description="What went wrong, in words.")
-    data: Optional[Any] = Field(default=None, description="Extra data for some errors, usually null. For `VALIDATION_ERROR` it is the list of problems, each with `loc`, `msg` and `type`.")
+    data: Optional[Any] = Field(default=None, description="Extra data for some errors, usually null.")
     __properties: ClassVar[List[str]] = ["success", "error", "detail", "data"]
 
     model_config = ConfigDict(

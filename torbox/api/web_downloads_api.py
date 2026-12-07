@@ -124,11 +124,10 @@ class WebDownloadsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AsyncCreateWebDownloadResponse",
-            '400': "ApiError",
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -215,11 +214,10 @@ class WebDownloadsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AsyncCreateWebDownloadResponse",
-            '400': "ApiError",
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -306,11 +304,10 @@ class WebDownloadsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AsyncCreateWebDownloadResponse",
-            '400': "ApiError",
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -470,7 +467,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -545,7 +542,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -620,7 +617,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -784,7 +781,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -875,7 +872,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -966,7 +963,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1127,7 +1124,7 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '409': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1203,7 +1200,7 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '409': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1279,7 +1276,7 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '409': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1423,7 +1420,6 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -1492,7 +1488,6 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -1561,7 +1556,6 @@ class WebDownloadsApi:
             '403': "ApiError",
             '404': "ApiError",
             '429': "ApiError",
-            '500': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -1702,7 +1696,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1789,7 +1783,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -1876,7 +1870,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2052,7 +2046,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2139,7 +2133,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2226,7 +2220,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2365,7 +2359,7 @@ class WebDownloadsApi:
     ) -> GetWebDownloadListResponse:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
@@ -2449,7 +2443,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2499,7 +2493,7 @@ class WebDownloadsApi:
     ) -> ApiResponse[GetWebDownloadListResponse]:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
@@ -2583,7 +2577,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2633,7 +2627,7 @@ class WebDownloadsApi:
     ) -> RESTResponseType:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
         :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
         :type id: int
@@ -2717,7 +2711,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -2958,7 +2952,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -3056,7 +3050,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -3154,7 +3148,7 @@ class WebDownloadsApi:
             '401': "ApiError",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
             '503': "ApiError",
@@ -3338,7 +3332,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksGetResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }
@@ -3430,7 +3424,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksGetResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }
@@ -3522,7 +3516,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksGetResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }
@@ -3712,7 +3706,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksPostResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }
@@ -3804,7 +3798,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksPostResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }
@@ -3896,7 +3890,7 @@ class WebDownloadsApi:
             '200': "RequestWebDownloadLinksPostResponse",
             '403': "ApiError",
             '404': "ApiError",
-            '422': "ApiError",
+            '422': "HTTPValidationError",
             '429': "ApiError",
             '500': "ApiError",
         }

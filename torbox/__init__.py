@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "9.3.2026120601"
+__version__ = "9.3.2026120701"
 
 # Define package exports
 __all__ = [
@@ -186,6 +186,7 @@ __all__ = [
     "GetWebDownloadCachedAvailabilityResponse",
     "GetWebDownloadListResponse",
     "GetWebDownloadListResponseDataInner",
+    "HTTPValidationError",
     "LinkDiscordRolesResponse",
     "LinkedRolesData",
     "ListAssistantConversationsResponse",
@@ -232,6 +233,7 @@ __all__ = [
     "UploadToGoogleDriveResponseData",
     "UploadToOnedriveResponse",
     "UploadToPixeldrainResponse",
+    "ValidationError",
 ]
 
 # import apis into sdk package
@@ -406,6 +408,7 @@ from torbox.models.get_web_download_cached_availability_batch_response import Ge
 from torbox.models.get_web_download_cached_availability_response import GetWebDownloadCachedAvailabilityResponse as GetWebDownloadCachedAvailabilityResponse
 from torbox.models.get_web_download_list_response import GetWebDownloadListResponse as GetWebDownloadListResponse
 from torbox.models.get_web_download_list_response_data_inner import GetWebDownloadListResponseDataInner as GetWebDownloadListResponseDataInner
+from torbox.models.http_validation_error import HTTPValidationError as HTTPValidationError
 from torbox.models.link_discord_roles_response import LinkDiscordRolesResponse as LinkDiscordRolesResponse
 from torbox.models.linked_roles_data import LinkedRolesData as LinkedRolesData
 from torbox.models.list_assistant_conversations_response import ListAssistantConversationsResponse as ListAssistantConversationsResponse
@@ -452,6 +455,7 @@ from torbox.models.upload_to_google_drive_response import UploadToGoogleDriveRes
 from torbox.models.upload_to_google_drive_response_data import UploadToGoogleDriveResponseData as UploadToGoogleDriveResponseData
 from torbox.models.upload_to_onedrive_response import UploadToOnedriveResponse as UploadToOnedriveResponse
 from torbox.models.upload_to_pixeldrain_response import UploadToPixeldrainResponse as UploadToPixeldrainResponse
+from torbox.models.validation_error import ValidationError as ValidationError
 
 
 # hand-written layer (sdk-config/overlays/python)
