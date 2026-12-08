@@ -133,7 +133,7 @@ class TorBox:
             raise_on_status=False,
         )
         self.api_client = ApiClient(config)
-        self.api_client.user_agent = "torbox-python/9.3.2026120701"
+        self.api_client.user_agent = "torbox-python/9.3.2026120800"
         self.torrents = _Group(TorrentsApi(self.api_client), self)
         self.usenet = _Group(UsenetApi(self.api_client), self)
         self.web_downloads = _Group(WebDownloadsApi(self.api_client), self)
