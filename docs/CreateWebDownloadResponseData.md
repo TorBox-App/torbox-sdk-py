@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **auth_id** | **str** |  | [optional] 
 **jdownloader_id** | **object** |  | [optional] 
 **link_list** | **List[str]** |  | [optional] 
+**details** | [**CreateWebDownloadResponseDataDetails**](CreateWebDownloadResponseDataDetails.md) |  | [optional] 
 
 ## Example
 

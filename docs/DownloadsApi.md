@@ -5,6 +5,7 @@ All URIs are relative to *https://api.torbox.app*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_download_list**](DownloadsApi.md#get_download_list) | **GET** /v1/api/downloads/mylist | Get Download List
+[**report_download**](DownloadsApi.md#report_download) | **POST** /v1/api/downloads/report | Report Download
 [**search_downloads**](DownloadsApi.md#search_downloads) | **GET** /v1/api/downloads/search | Search Downloads
 
 
@@ -153,6 +154,120 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
+**422** | Validation Error |  -  |
+**429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
+**503** | Service Unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **report_download**
+> ReportDownloadResponse report_download(download_report_query)
+
+Report Download
+
+### Overview
+
+Reports one of the user's downloads to the TorBox Safety team, for example because it contains malware, is missing files or does not work. The download is named by its `id` and `type`, and must belong to the user: an ID that does not exist, or that belongs to another user, returns a 404 `ITEM_NOT_FOUND`.
+
+A user can have one open report per download. While an earlier report of the same download by the same user is still pending, another report returns a 409 `DUPLICATE_ITEM` and nothing is saved, whatever its reason. Once the TorBox Safety team has approved or rejected that report, the download can be reported again.
+
+### Reasons
+
+`reason` must be one of:
+
+- `not_working`
+
+- `malware`
+
+- `copyright`
+
+- `slow_download`
+
+- `illicit_content`
+
+- `missing_files`
+
+`reason` and `type` ignore case. Any other value, or a `comment` longer than 500 characters, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.
+
+### Authorization
+
+Requires an API key using the Authorization Bearer Header.
+
+
+### Example
+
+* Bearer Authentication (ApiKey):
+
+```python
+import torbox
+from torbox.models.download_report_query import DownloadReportQuery
+from torbox.models.report_download_response import ReportDownloadResponse
+from torbox.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.torbox.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = torbox.Configuration(
+    host = "https://api.torbox.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: ApiKey
+configuration = torbox.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with torbox.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = torbox.DownloadsApi(api_client)
+    download_report_query = {"id":812,"type":"torrent","reason":"malware","comment":"The archive holds an .exe file that my antivirus flags."} # DownloadReportQuery | 
+
+    try:
+        # Report Download
+        api_response = api_instance.report_download(download_report_query)
+        print("The response of DownloadsApi->report_download:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DownloadsApi->report_download: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **download_report_query** | [**DownloadReportQuery**](DownloadReportQuery.md)|  | 
+
+### Return type
+
+[**ReportDownloadResponse**](ReportDownloadResponse.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**409** | Conflict |  -  |
 **422** | Validation Error |  -  |
 **429** | Too Many Requests |  -  |
 **500** | Internal Server Error |  -  |

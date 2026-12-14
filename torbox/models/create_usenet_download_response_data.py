@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from torbox.models.create_usenet_download_response_data_details import CreateUsenetDownloadResponseDataDetails
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,8 @@ class CreateUsenetDownloadResponseData(BaseModel):
     hash: Optional[StrictStr] = None
     usenetdownload_id: Optional[StrictInt] = None
     auth_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["hash", "usenetdownload_id", "auth_id"]
+    details: Optional[CreateUsenetDownloadResponseDataDetails] = None
+    __properties: ClassVar[List[str]] = ["hash", "usenetdownload_id", "auth_id", "details"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +74,9 @@ class CreateUsenetDownloadResponseData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of details
+        if self.details:
+            _dict['details'] = self.details.to_dict()
         return _dict
 
     @classmethod
@@ -86,7 +91,8 @@ class CreateUsenetDownloadResponseData(BaseModel):
         _obj = cls.model_validate({
             "hash": obj.get("hash"),
             "usenetdownload_id": obj.get("usenetdownload_id"),
-            "auth_id": obj.get("auth_id")
+            "auth_id": obj.get("auth_id"),
+            "details": CreateUsenetDownloadResponseDataDetails.from_dict(obj["details"]) if obj.get("details") is not None else None
         })
         return _obj
 

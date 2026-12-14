@@ -30,6 +30,7 @@ from torbox.models.get_hoster_list_response import GetHosterListResponse
 from torbox.models.get_web_download_cached_availability_batch_response import GetWebDownloadCachedAvailabilityBatchResponse
 from torbox.models.get_web_download_cached_availability_response import GetWebDownloadCachedAvailabilityResponse
 from torbox.models.get_web_download_list_response import GetWebDownloadListResponse
+from torbox.models.get_web_download_response import GetWebDownloadResponse
 from torbox.models.request_download_batch import RequestDownloadBatch
 from torbox.models.request_web_download_link_response import RequestWebDownloadLinkResponse
 from torbox.models.request_web_download_links_get_response import RequestWebDownloadLinksGetResponse
@@ -717,6 +718,7 @@ class WebDownloadsApi:
         name: Annotated[Optional[StrictStr], Field(description="The name you want the torrent to be. Optional.")] = None,
         as_queued: Annotated[Optional[StrictBool], Field(description="Tells TorBox you want this web download.instantly queued. Optional.")] = None,
         add_only_if_cached: Annotated[Optional[StrictBool], Field(description="Only adds the download if it is cached on TorBox. If not cached, it won't be added.")] = None,
+        details: Annotated[Optional[StrictBool], Field(description="Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -744,6 +746,8 @@ class WebDownloadsApi:
         :type as_queued: bool
         :param add_only_if_cached: Only adds the download if it is cached on TorBox. If not cached, it won't be added.
         :type add_only_if_cached: bool
+        :param details: Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.
+        :type details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -772,6 +776,7 @@ class WebDownloadsApi:
             name=name,
             as_queued=as_queued,
             add_only_if_cached=add_only_if_cached,
+            details=details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -808,6 +813,7 @@ class WebDownloadsApi:
         name: Annotated[Optional[StrictStr], Field(description="The name you want the torrent to be. Optional.")] = None,
         as_queued: Annotated[Optional[StrictBool], Field(description="Tells TorBox you want this web download.instantly queued. Optional.")] = None,
         add_only_if_cached: Annotated[Optional[StrictBool], Field(description="Only adds the download if it is cached on TorBox. If not cached, it won't be added.")] = None,
+        details: Annotated[Optional[StrictBool], Field(description="Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -835,6 +841,8 @@ class WebDownloadsApi:
         :type as_queued: bool
         :param add_only_if_cached: Only adds the download if it is cached on TorBox. If not cached, it won't be added.
         :type add_only_if_cached: bool
+        :param details: Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.
+        :type details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -863,6 +871,7 @@ class WebDownloadsApi:
             name=name,
             as_queued=as_queued,
             add_only_if_cached=add_only_if_cached,
+            details=details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -899,6 +908,7 @@ class WebDownloadsApi:
         name: Annotated[Optional[StrictStr], Field(description="The name you want the torrent to be. Optional.")] = None,
         as_queued: Annotated[Optional[StrictBool], Field(description="Tells TorBox you want this web download.instantly queued. Optional.")] = None,
         add_only_if_cached: Annotated[Optional[StrictBool], Field(description="Only adds the download if it is cached on TorBox. If not cached, it won't be added.")] = None,
+        details: Annotated[Optional[StrictBool], Field(description="Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -926,6 +936,8 @@ class WebDownloadsApi:
         :type as_queued: bool
         :param add_only_if_cached: Only adds the download if it is cached on TorBox. If not cached, it won't be added.
         :type add_only_if_cached: bool
+        :param details: Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.
+        :type details: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -954,6 +966,7 @@ class WebDownloadsApi:
             name=name,
             as_queued=as_queued,
             add_only_if_cached=add_only_if_cached,
+            details=details,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -985,6 +998,7 @@ class WebDownloadsApi:
         name,
         as_queued,
         add_only_if_cached,
+        details,
         _request_auth,
         _content_type,
         _headers,
@@ -1019,6 +1033,8 @@ class WebDownloadsApi:
             _form_params.append(('as_queued', as_queued))
         if add_only_if_cached is not None:
             _form_params.append(('add_only_if_cached', add_only_if_cached))
+        if details is not None:
+            _form_params.append(('details', details))
         # process the body parameter
 
 
@@ -1616,6 +1632,324 @@ class WebDownloadsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/api/webdl/hosters',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_web_download(
+        self,
+        id: Annotated[int, Field(le=9223372036854776000, strict=True, gt=0, description="The id of the web download to get. A positive whole number. Required.")],
+        bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Optional.")] = None,
+        files: Annotated[Optional[StrictBool], Field(description="Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetWebDownloadResponse:
+        """Get Web Download
+
+        ### Overview  Gets one of the user's web downloads by its id. The `data` key is that web download as an object, with the same fields as an item of _Get Web Download List_. A web download that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.  A field that has no value is `null`. The second example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+
+        :param id: The id of the web download to get. A positive whole number. Required. (required)
+        :type id: int
+        :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Optional.
+        :type bypass_cache: bool
+        :param files: Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.
+        :type files: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_web_download_serialize(
+            id=id,
+            bypass_cache=bypass_cache,
+            files=files,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetWebDownloadResponse",
+            '401': "ApiError",
+            '403': "ApiError",
+            '404': "ApiError",
+            '422': "ApiError",
+            '429': "ApiError",
+            '500': "ApiError",
+            '503': "ApiError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_web_download_with_http_info(
+        self,
+        id: Annotated[int, Field(le=9223372036854776000, strict=True, gt=0, description="The id of the web download to get. A positive whole number. Required.")],
+        bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Optional.")] = None,
+        files: Annotated[Optional[StrictBool], Field(description="Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetWebDownloadResponse]:
+        """Get Web Download
+
+        ### Overview  Gets one of the user's web downloads by its id. The `data` key is that web download as an object, with the same fields as an item of _Get Web Download List_. A web download that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.  A field that has no value is `null`. The second example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+
+        :param id: The id of the web download to get. A positive whole number. Required. (required)
+        :type id: int
+        :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Optional.
+        :type bypass_cache: bool
+        :param files: Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.
+        :type files: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_web_download_serialize(
+            id=id,
+            bypass_cache=bypass_cache,
+            files=files,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetWebDownloadResponse",
+            '401': "ApiError",
+            '403': "ApiError",
+            '404': "ApiError",
+            '422': "ApiError",
+            '429': "ApiError",
+            '500': "ApiError",
+            '503': "ApiError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_web_download_without_preload_content(
+        self,
+        id: Annotated[int, Field(le=9223372036854776000, strict=True, gt=0, description="The id of the web download to get. A positive whole number. Required.")],
+        bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Optional.")] = None,
+        files: Annotated[Optional[StrictBool], Field(description="Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Web Download
+
+        ### Overview  Gets one of the user's web downloads by its id. The `data` key is that web download as an object, with the same fields as an item of _Get Web Download List_. A web download that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.  A field that has no value is `null`. The second example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+
+        :param id: The id of the web download to get. A positive whole number. Required. (required)
+        :type id: int
+        :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Optional.
+        :type bypass_cache: bool
+        :param files: Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.
+        :type files: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_web_download_serialize(
+            id=id,
+            bypass_cache=bypass_cache,
+            files=files,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetWebDownloadResponse",
+            '401': "ApiError",
+            '403': "ApiError",
+            '404': "ApiError",
+            '422': "ApiError",
+            '429': "ApiError",
+            '500': "ApiError",
+            '503': "ApiError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_web_download_serialize(
+        self,
+        id,
+        bypass_cache,
+        files,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if bypass_cache is not None:
+            
+            _query_params.append(('bypass_cache', bypass_cache))
+            
+        if id is not None:
+            
+            _query_params.append(('id', id))
+            
+        if files is not None:
+            
+            _query_params.append(('files', files))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/api/webdl/myitem',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2334,7 +2668,7 @@ class WebDownloadsApi:
     @validate_call
     def get_web_download_list(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional.")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
@@ -2365,9 +2699,9 @@ class WebDownloadsApi:
     ) -> GetWebDownloadListResponse:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  The `data` key is a list of web downloads. To get one web download by its id, use _Get Web Download_ (`/v1/api/webdl/myitem`). `id` is deprecated: it still answers that one web download as an object, not a list.  A field that has no value is `null`. The second web download of the example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
+        :param id: Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool
@@ -2468,7 +2802,7 @@ class WebDownloadsApi:
     @validate_call
     def get_web_download_list_with_http_info(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional.")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
@@ -2499,9 +2833,9 @@ class WebDownloadsApi:
     ) -> ApiResponse[GetWebDownloadListResponse]:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  The `data` key is a list of web downloads. To get one web download by its id, use _Get Web Download_ (`/v1/api/webdl/myitem`). `id` is deprecated: it still answers that one web download as an object, not a list.  A field that has no value is `null`. The second web download of the example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
+        :param id: Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool
@@ -2602,7 +2936,7 @@ class WebDownloadsApi:
     @validate_call
     def get_web_download_list_without_preload_content(
         self,
-        id: Annotated[Optional[StrictInt], Field(description="Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.")] = None,
+        id: Annotated[Optional[StrictInt], Field(description="Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.")] = None,
         bypass_cache: Annotated[Optional[StrictBool], Field(description="Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional.")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.")] = None,
@@ -2633,9 +2967,9 @@ class WebDownloadsApi:
     ) -> RESTResponseType:
         """Get Web Download List
 
-        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
+        ### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  The `data` key is a list of web downloads. To get one web download by its id, use _Get Web Download_ (`/v1/api/webdl/myitem`). `id` is deprecated: it still answers that one web download as an object, not a list.  A field that has no value is `null`. The second web download of the example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header. 
 
-        :param id: Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
+        :param id: Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.
         :type id: int
         :param bypass_cache: Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
         :type bypass_cache: bool

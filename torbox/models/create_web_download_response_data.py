@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from torbox.models.create_web_download_response_data_details import CreateWebDownloadResponseDataDetails
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +34,8 @@ class CreateWebDownloadResponseData(BaseModel):
     auth_id: Optional[StrictStr] = None
     jdownloader_id: Optional[Any] = None
     link_list: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["hash", "webdownload_id", "auth_id", "jdownloader_id", "link_list"]
+    details: Optional[CreateWebDownloadResponseDataDetails] = None
+    __properties: ClassVar[List[str]] = ["hash", "webdownload_id", "auth_id", "jdownloader_id", "link_list", "details"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,9 @@ class CreateWebDownloadResponseData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of details
+        if self.details:
+            _dict['details'] = self.details.to_dict()
         # set to None if jdownloader_id (nullable) is None
         # and model_fields_set contains the field
         if self.jdownloader_id is None and "jdownloader_id" in self.model_fields_set:
@@ -95,7 +100,8 @@ class CreateWebDownloadResponseData(BaseModel):
             "webdownload_id": obj.get("webdownload_id"),
             "auth_id": obj.get("auth_id"),
             "jdownloader_id": obj.get("jdownloader_id"),
-            "link_list": obj.get("link_list")
+            "link_list": obj.get("link_list"),
+            "details": CreateWebDownloadResponseDataDetails.from_dict(obj["details"]) if obj.get("details") is not None else None
         })
         return _obj
 

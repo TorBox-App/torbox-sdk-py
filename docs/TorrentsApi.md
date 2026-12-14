@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**edit_torrent_item**](TorrentsApi.md#edit_torrent_item) | **PUT** /v1/api/torrents/edittorrent | Edit Torrent Item
 [**export_torrent_data**](TorrentsApi.md#export_torrent_data) | **GET** /v1/api/torrents/exportdata | Export Torrent Data
 [**get_queued_torrents**](TorrentsApi.md#get_queued_torrents) | **GET** /v1/api/torrents/getqueued | Get Queued Torrents
+[**get_torrent**](TorrentsApi.md#get_torrent) | **GET** /v1/api/torrents/myitem | Get Torrent
 [**get_torrent_cached_availability**](TorrentsApi.md#get_torrent_cached_availability) | **GET** /v1/api/torrents/checkcached | Get Torrent Cached Availability
 [**get_torrent_cached_availability_batch**](TorrentsApi.md#get_torrent_cached_availability_batch) | **POST** /v1/api/torrents/checkcached | Get Torrent Cached Availability Batch
 [**get_torrent_info**](TorrentsApi.md#get_torrent_info) | **GET** /v1/api/torrents/torrentinfo | Get Torrent Info
@@ -320,7 +321,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_torrent**
-> CreateTorrentResponse create_torrent(file=file, magnet=magnet, seed=seed, allow_zip=allow_zip, name=name, as_queued=as_queued, add_only_if_cached=add_only_if_cached)
+> CreateTorrentResponse create_torrent(file=file, magnet=magnet, seed=seed, allow_zip=allow_zip, name=name, as_queued=as_queued, add_only_if_cached=add_only_if_cached, details=details)
 
 Create Torrent
 
@@ -383,10 +384,11 @@ with torbox.ApiClient(configuration) as api_client:
     name = 'name_example' # str | The name you want the torrent to be. Optional. (optional)
     as_queued = False # bool | Tells TorBox you want this torrent instantly queued. This is bypassed if user is on free plan, and will process the request as normal in this case. Optional. (optional) (default to False)
     add_only_if_cached = False # bool | Only adds the download if it is cached on TorBox. If not cached, it won't be added. (optional) (default to False)
+    details = False # bool | Returns the torrent in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional. (optional) (default to False)
 
     try:
         # Create Torrent
-        api_response = api_instance.create_torrent(file=file, magnet=magnet, seed=seed, allow_zip=allow_zip, name=name, as_queued=as_queued, add_only_if_cached=add_only_if_cached)
+        api_response = api_instance.create_torrent(file=file, magnet=magnet, seed=seed, allow_zip=allow_zip, name=name, as_queued=as_queued, add_only_if_cached=add_only_if_cached, details=details)
         print("The response of TorrentsApi->create_torrent:\n")
         pprint(api_response)
     except Exception as e:
@@ -407,6 +409,7 @@ Name | Type | Description  | Notes
  **name** | **str**| The name you want the torrent to be. Optional. | [optional] 
  **as_queued** | **bool**| Tells TorBox you want this torrent instantly queued. This is bypassed if user is on free plan, and will process the request as normal in this case. Optional. | [optional] [default to False]
  **add_only_if_cached** | **bool**| Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. | [optional] [default to False]
+ **details** | **bool**| Returns the torrent in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. | [optional] [default to False]
 
 ### Return type
 
@@ -726,6 +729,104 @@ void (empty response body)
 **410** | Gone |  -  |
 **429** | Too Many Requests |  -  |
 **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_torrent**
+> GetTorrentResponse get_torrent(id, bypass_cache=bypass_cache, files=files)
+
+Get Torrent
+
+### Overview
+
+Gets one of the user's torrents by its id. The `data` key is that torrent as an object, with the same fields as an item of _Get Torrent List_. A torrent that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.
+
+A field that has no value is `null`. A torrent added from a torrent file or from the cache has no `magnet`, `files` is `null` until the download has finished, and inside `files` both `md5` and `opensubtitles_hash` can be `null`: an `md5` is only computed for a zipped download.
+
+### Authorization
+
+Requires an API key using the Authorization Bearer Header.
+
+
+### Example
+
+* Bearer Authentication (ApiKey):
+
+```python
+import torbox
+from torbox.models.get_torrent_response import GetTorrentResponse
+from torbox.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.torbox.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = torbox.Configuration(
+    host = "https://api.torbox.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: ApiKey
+configuration = torbox.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with torbox.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = torbox.TorrentsApi(api_client)
+    id = 56 # int | The id of the torrent to get. A positive whole number. Required.
+    bypass_cache = False # bool | Allows you to bypass the cached data, and always get fresh information. Optional. (optional) (default to False)
+    files = True # bool | Whether to include the torrent's files. With false, `files` and `expires_at` are left out. Default is true. Optional. (optional) (default to True)
+
+    try:
+        # Get Torrent
+        api_response = api_instance.get_torrent(id, bypass_cache=bypass_cache, files=files)
+        print("The response of TorrentsApi->get_torrent:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling TorrentsApi->get_torrent: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| The id of the torrent to get. A positive whole number. Required. | 
+ **bypass_cache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Optional. | [optional] [default to False]
+ **files** | **bool**| Whether to include the torrent&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. | [optional] [default to True]
+
+### Return type
+
+[**GetTorrentResponse**](GetTorrentResponse.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**422** | Validation Error |  -  |
+**429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
+**503** | Service Unavailable |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1135,7 +1236,7 @@ Get Torrent List
 
 Gets the user's torrent list. This gives you the needed information to perform other torrent actions. This information only gets updated every 600 seconds, or when the _Request Update On Torrent_ request is sent to the _relay API_.
 
-Without an `id`, the `data` key is a list of torrents. With an `id`, it is that one torrent as an object, not a list of one.
+The `data` key is a list of torrents. To get one torrent by its id, use _Get Torrent_ (`/v1/api/torrents/myitem`). `id` is deprecated: it still answers that one torrent as an object, not a list.
 
 A field that has no value is `null`. A torrent added from a torrent file or from the cache has no `magnet`, `files` is `null` until the download has finished, and inside `files` both `md5` and `opensubtitles_hash` can be `null`: an `md5` is only computed for a zipped download.
 
@@ -1213,7 +1314,7 @@ configuration = torbox.Configuration(
 with torbox.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = torbox.TorrentsApi(api_client)
-    id = 56 # int | Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+    id = 56 # int | Deprecated, use /v1/api/torrents/myitem. Returns that one torrent as an object rather than a list. Filters are ignored. Optional. (optional)
     bypass_cache = False # bool | Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional) (default to False)
     offset = 0 # int | Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional) (default to 0)
     limit = 1000 # int | Determines the number of items to recieve per request. Default is 1000. Optional. (optional) (default to 1000)
@@ -1253,7 +1354,7 @@ with torbox.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **int**| Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. | [optional] 
+ **id** | **int**| Deprecated, use /v1/api/torrents/myitem. Returns that one torrent as an object rather than a list. Filters are ignored. Optional. | [optional] 
  **bypass_cache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. | [optional] [default to False]
  **offset** | **int**| Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. | [optional] [default to 0]
  **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Optional. | [optional] [default to 1000]

@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "9.4.2026120901"
+__version__ = "9.4.2026121401"
 
 # Define package exports
 __all__ = [
@@ -84,16 +84,23 @@ __all__ = [
     "CreateStreamResponseDataSearchMetadataTitlesFullInner",
     "CreateTorrentResponse",
     "CreateTorrentResponseData",
+    "CreateTorrentResponseDataDetails",
+    "CreateTorrentResponseDataDetailsFilesInner",
     "CreateUsenetDownloadResponse",
     "CreateUsenetDownloadResponseData",
+    "CreateUsenetDownloadResponseDataDetails",
     "CreateWebDownloadResponse",
     "CreateWebDownloadResponseData",
+    "CreateWebDownloadResponseDataDetails",
     "DeleteAccountResponse",
     "DeleteAccountSchema",
     "DeleteAssistantConversationResponse",
     "DeleteAssistantConversationsResponse",
     "DeleteAssistantConversationsResponseData",
     "DeviceTokenSchema",
+    "DownloadReportQuery",
+    "DownloadReportReason",
+    "DownloadReportType",
     "EditRssFeedResponse",
     "EditTag",
     "EditTagResponse",
@@ -159,11 +166,15 @@ __all__ = [
     "GetTorrentListResponse",
     "GetTorrentListResponseDataInner",
     "GetTorrentListResponseDataInnerFilesInner",
+    "GetTorrentResponse",
+    "GetTorrentResponseData",
     "GetTransactionsResponse",
     "GetTransactionsResponseDataInner",
     "GetUpStatusResponse",
     "GetUsenetCachedAvailabilityBatchResponse",
     "GetUsenetCachedAvailabilityResponse",
+    "GetUsenetDownloadResponse",
+    "GetUsenetDownloadResponseData",
     "GetUsenetListResponse",
     "GetUsenetListResponseDataInner",
     "GetUserDataResponse",
@@ -186,6 +197,8 @@ __all__ = [
     "GetWebDownloadCachedAvailabilityResponse",
     "GetWebDownloadListResponse",
     "GetWebDownloadListResponseDataInner",
+    "GetWebDownloadResponse",
+    "GetWebDownloadResponseData",
     "LinkDiscordRolesResponse",
     "LinkedRolesData",
     "ListAssistantConversationsResponse",
@@ -207,6 +220,7 @@ __all__ = [
     "RegisterVendorUserResponse",
     "RegisterVendorUserResponseData",
     "RemoveVendorUserResponse",
+    "ReportDownloadResponse",
     "RequestDownloadBatch",
     "RequestTorrentDownloadLinkResponse",
     "RequestTorrentDownloadLinksGetResponse",
@@ -304,16 +318,23 @@ from torbox.models.create_stream_response_data_search_metadata import CreateStre
 from torbox.models.create_stream_response_data_search_metadata_titles_full_inner import CreateStreamResponseDataSearchMetadataTitlesFullInner as CreateStreamResponseDataSearchMetadataTitlesFullInner
 from torbox.models.create_torrent_response import CreateTorrentResponse as CreateTorrentResponse
 from torbox.models.create_torrent_response_data import CreateTorrentResponseData as CreateTorrentResponseData
+from torbox.models.create_torrent_response_data_details import CreateTorrentResponseDataDetails as CreateTorrentResponseDataDetails
+from torbox.models.create_torrent_response_data_details_files_inner import CreateTorrentResponseDataDetailsFilesInner as CreateTorrentResponseDataDetailsFilesInner
 from torbox.models.create_usenet_download_response import CreateUsenetDownloadResponse as CreateUsenetDownloadResponse
 from torbox.models.create_usenet_download_response_data import CreateUsenetDownloadResponseData as CreateUsenetDownloadResponseData
+from torbox.models.create_usenet_download_response_data_details import CreateUsenetDownloadResponseDataDetails as CreateUsenetDownloadResponseDataDetails
 from torbox.models.create_web_download_response import CreateWebDownloadResponse as CreateWebDownloadResponse
 from torbox.models.create_web_download_response_data import CreateWebDownloadResponseData as CreateWebDownloadResponseData
+from torbox.models.create_web_download_response_data_details import CreateWebDownloadResponseDataDetails as CreateWebDownloadResponseDataDetails
 from torbox.models.delete_account_response import DeleteAccountResponse as DeleteAccountResponse
 from torbox.models.delete_account_schema import DeleteAccountSchema as DeleteAccountSchema
 from torbox.models.delete_assistant_conversation_response import DeleteAssistantConversationResponse as DeleteAssistantConversationResponse
 from torbox.models.delete_assistant_conversations_response import DeleteAssistantConversationsResponse as DeleteAssistantConversationsResponse
 from torbox.models.delete_assistant_conversations_response_data import DeleteAssistantConversationsResponseData as DeleteAssistantConversationsResponseData
 from torbox.models.device_token_schema import DeviceTokenSchema as DeviceTokenSchema
+from torbox.models.download_report_query import DownloadReportQuery as DownloadReportQuery
+from torbox.models.download_report_reason import DownloadReportReason as DownloadReportReason
+from torbox.models.download_report_type import DownloadReportType as DownloadReportType
 from torbox.models.edit_rss_feed_response import EditRssFeedResponse as EditRssFeedResponse
 from torbox.models.edit_tag import EditTag as EditTag
 from torbox.models.edit_tag_response import EditTagResponse as EditTagResponse
@@ -379,11 +400,15 @@ from torbox.models.get_torrent_info_response_data_files_inner import GetTorrentI
 from torbox.models.get_torrent_list_response import GetTorrentListResponse as GetTorrentListResponse
 from torbox.models.get_torrent_list_response_data_inner import GetTorrentListResponseDataInner as GetTorrentListResponseDataInner
 from torbox.models.get_torrent_list_response_data_inner_files_inner import GetTorrentListResponseDataInnerFilesInner as GetTorrentListResponseDataInnerFilesInner
+from torbox.models.get_torrent_response import GetTorrentResponse as GetTorrentResponse
+from torbox.models.get_torrent_response_data import GetTorrentResponseData as GetTorrentResponseData
 from torbox.models.get_transactions_response import GetTransactionsResponse as GetTransactionsResponse
 from torbox.models.get_transactions_response_data_inner import GetTransactionsResponseDataInner as GetTransactionsResponseDataInner
 from torbox.models.get_up_status_response import GetUpStatusResponse as GetUpStatusResponse
 from torbox.models.get_usenet_cached_availability_batch_response import GetUsenetCachedAvailabilityBatchResponse as GetUsenetCachedAvailabilityBatchResponse
 from torbox.models.get_usenet_cached_availability_response import GetUsenetCachedAvailabilityResponse as GetUsenetCachedAvailabilityResponse
+from torbox.models.get_usenet_download_response import GetUsenetDownloadResponse as GetUsenetDownloadResponse
+from torbox.models.get_usenet_download_response_data import GetUsenetDownloadResponseData as GetUsenetDownloadResponseData
 from torbox.models.get_usenet_list_response import GetUsenetListResponse as GetUsenetListResponse
 from torbox.models.get_usenet_list_response_data_inner import GetUsenetListResponseDataInner as GetUsenetListResponseDataInner
 from torbox.models.get_user_data_response import GetUserDataResponse as GetUserDataResponse
@@ -406,6 +431,8 @@ from torbox.models.get_web_download_cached_availability_batch_response import Ge
 from torbox.models.get_web_download_cached_availability_response import GetWebDownloadCachedAvailabilityResponse as GetWebDownloadCachedAvailabilityResponse
 from torbox.models.get_web_download_list_response import GetWebDownloadListResponse as GetWebDownloadListResponse
 from torbox.models.get_web_download_list_response_data_inner import GetWebDownloadListResponseDataInner as GetWebDownloadListResponseDataInner
+from torbox.models.get_web_download_response import GetWebDownloadResponse as GetWebDownloadResponse
+from torbox.models.get_web_download_response_data import GetWebDownloadResponseData as GetWebDownloadResponseData
 from torbox.models.link_discord_roles_response import LinkDiscordRolesResponse as LinkDiscordRolesResponse
 from torbox.models.linked_roles_data import LinkedRolesData as LinkedRolesData
 from torbox.models.list_assistant_conversations_response import ListAssistantConversationsResponse as ListAssistantConversationsResponse
@@ -427,6 +454,7 @@ from torbox.models.register_vendor_response_data import RegisterVendorResponseDa
 from torbox.models.register_vendor_user_response import RegisterVendorUserResponse as RegisterVendorUserResponse
 from torbox.models.register_vendor_user_response_data import RegisterVendorUserResponseData as RegisterVendorUserResponseData
 from torbox.models.remove_vendor_user_response import RemoveVendorUserResponse as RemoveVendorUserResponse
+from torbox.models.report_download_response import ReportDownloadResponse as ReportDownloadResponse
 from torbox.models.request_download_batch import RequestDownloadBatch as RequestDownloadBatch
 from torbox.models.request_torrent_download_link_response import RequestTorrentDownloadLinkResponse as RequestTorrentDownloadLinkResponse
 from torbox.models.request_torrent_download_links_get_response import RequestTorrentDownloadLinksGetResponse as RequestTorrentDownloadLinksGetResponse

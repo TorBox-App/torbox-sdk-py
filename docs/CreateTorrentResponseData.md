@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **hash** | **str** |  | [optional] 
 **torrent_id** | **int** |  | [optional] 
 **auth_id** | **str** |  | [optional] 
+**details** | [**CreateTorrentResponseDataDetails**](CreateTorrentResponseDataDetails.md) |  | [optional] 
 **name** | **str** |  | [optional] 
 **queued_id** | **int** |  | [optional] 
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **hash** | **str** |  | [optional] 
 **usenetdownload_id** | **int** |  | [optional] 
 **auth_id** | **str** |  | [optional] 
+**details** | [**CreateUsenetDownloadResponseDataDetails**](CreateUsenetDownloadResponseDataDetails.md) |  | [optional] 
 
 ## Example
 

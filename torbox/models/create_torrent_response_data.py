@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from torbox.models.create_torrent_response_data_details import CreateTorrentResponseDataDetails
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,9 +32,10 @@ class CreateTorrentResponseData(BaseModel):
     hash: Optional[StrictStr] = None
     torrent_id: Optional[StrictInt] = None
     auth_id: Optional[StrictStr] = None
+    details: Optional[CreateTorrentResponseDataDetails] = None
     name: Optional[StrictStr] = None
     queued_id: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["hash", "torrent_id", "auth_id", "name", "queued_id"]
+    __properties: ClassVar[List[str]] = ["hash", "torrent_id", "auth_id", "details", "name", "queued_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,9 @@ class CreateTorrentResponseData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of details
+        if self.details:
+            _dict['details'] = self.details.to_dict()
         return _dict
 
     @classmethod
@@ -89,6 +94,7 @@ class CreateTorrentResponseData(BaseModel):
             "hash": obj.get("hash"),
             "torrent_id": obj.get("torrent_id"),
             "auth_id": obj.get("auth_id"),
+            "details": CreateTorrentResponseDataDetails.from_dict(obj["details"]) if obj.get("details") is not None else None,
             "name": obj.get("name"),
             "queued_id": obj.get("queued_id")
         })
